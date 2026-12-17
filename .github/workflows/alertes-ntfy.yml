@@ -1,0 +1,63 @@
+# Alertes Filon sur téléphone, via ntfy.
+# Mise en place : section « Alertes sur téléphone (ntfy) » du README.
+# Le travail ne démarre que si la variable de dépôt MOTS_CLES est définie.
+
+name: Alertes ntfy
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+    inputs:
+      test:
+        description: Envoyer aussi une notification de test (l'offre la plus récente)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: alertes-ntfy
+  cancel-in-progress: false
+
+jobs:
+  alertes:
+    if: ${{ vars.MOTS_CLES != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Restaurer la liste des offres déjà signalées
+        uses: actions/cache/restore@v4
+        with:
+          path: .alertes
+          key: alertes-ntfy-${{ github.run_id }}
+          restore-keys: alertes-ntfy-
+
+      - name: Chercher les nouvelles offres et notifier
+        env:
+          MOTS_CLES: ${{ vars.MOTS_CLES }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+          NTFY_SERVER: ${{ vars.NTFY_SERVER }}
+          FILON_URL: ${{ vars.FILON_URL }}
+          ALERTES_TEST: ${{ inputs.test && '1' || '' }}
+        run: |
+          # Adresse GitHub Pages par défaut : https://<compte>.github.io/<dépôt>/
+          export FILON_URL="${FILON_URL:-https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/}"
+          node scripts/alertes-ntfy.mjs
+
+      - name: Sauvegarder la liste
+        if: ${{ always() && hashFiles('.alertes/vus.json') != '' }}
+        uses: actions/cache/save@v4
+        with:
+          path: .alertes
+          key: alertes-ntfy-${{ github.run_id }}-${{ github.run_attempt }}

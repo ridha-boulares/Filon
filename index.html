@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filon · Offres d'emploi en Wallonie et en Belgique</title>
+  <meta name="description" content="Consultez et filtrez les offres d'emploi publiées en données ouvertes par le Forem, puis postulez sur leforem.be. Application non officielle.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://leforem-digitalwallonia.opendatasoft.com https://www.odwb.be; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0e4a43">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e4a43'/%3E%3Cpath d='M10 24V8h12M10 16h9' fill='none' stroke='%23f0b53a' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#resultats">Aller aux résultats</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="8" />
+          <path d="M10 24V8h12M10 16h9" />
+        </svg>
+        <span class="brand-name">Filon</span>
+      </a>
+      <p class="brand-tagline">Les offres d'emploi du Forem, en un coup d'œil</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <h1 id="hero-title">Trouvez le bon filon</h1>
+        <p class="hero-lead">Environ 25&nbsp;000 offres d'emploi en Wallonie, à Bruxelles, en Flandre et au-delà, issues des données ouvertes du Forem. Vous postulez ensuite directement sur leforem.be.</p>
+        <form class="search" id="search-form" role="search" novalidate>
+          <label class="search-label" for="f-q">Métier, mot-clé ou employeur</label>
+          <div class="search-row">
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.39-1.42 1.42-5.39-5.39A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg>
+            <input id="f-q" name="q" type="search" autocomplete="off" spellcheck="false" maxlength="100" enterkeyhint="search" placeholder="ex. comptable, soudeur, infirmier…">
+            <button class="btn btn-gold search-submit" type="submit">Rechercher</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <div class="wrap layout">
+      <button type="button" class="filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filters">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h18v2H3V5zm3 6h12v2H6v-2zm3 6h6v2H9v-2z"/></svg>
+        <span>Filtres</span>
+        <span class="count-pill" id="filters-count" hidden></span>
+      </button>
+
+      <aside class="filters" id="filters" aria-labelledby="filters-title">
+        <div class="filters-head">
+          <h2 id="filters-title">Filtres</h2>
+          <button type="button" class="link-button" data-action="reset">Réinitialiser</button>
+        </div>
+
+        <fieldset class="filter-group">
+          <legend>Lieu</legend>
+
+          <div class="field">
+            <label for="f-region">Région ou province</label>
+            <select id="f-region">
+              <option value="">Toutes</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="f-lieu">Commune ou code postal</label>
+            <input id="f-lieu" type="text" autocomplete="off" spellcheck="false" maxlength="60" placeholder="ex. Namur ou 5000" aria-describedby="f-lieu-hint">
+            <p class="hint" id="f-lieu-hint">Un code postal belge compte 4 chiffres.</p>
+          </div>
+
+          <div class="field geo">
+            <button type="button" class="btn btn-outline geo-btn" id="geo-btn" aria-pressed="false" aria-describedby="geo-status">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm1-6v2.06A8 8 0 0 1 19.94 11H22v2h-2.06A8 8 0 0 1 13 19.94V22h-2v-2.06A8 8 0 0 1 4.06 13H2v-2h2.06A8 8 0 0 1 11 4.06V2h2zm-1 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg>
+              <span class="geo-btn-text">Autour de moi</span>
+            </button>
+            <div class="geo-radius">
+              <label for="f-rayon">Rayon</label>
+              <select id="f-rayon">
+                <option value="5">5 km</option>
+                <option value="10" selected>10 km</option>
+                <option value="25">25 km</option>
+                <option value="50">50 km</option>
+              </select>
+            </div>
+          </div>
+          <p class="hint geo-status" id="geo-status" role="status" aria-live="polite"></p>
+        </fieldset>
+
+        <div class="field">
+          <label id="f-secteur-label" for="f-secteur">Domaine d'activité</label>
+          <div class="combo" id="secteur-combo">
+            <input id="f-secteur" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="f-secteur-list" aria-describedby="f-secteur-hint" autocomplete="off" spellcheck="false" placeholder="Tous les domaines">
+            <button type="button" class="combo-clear" id="f-secteur-clear" aria-label="Effacer le domaine d'activité" hidden>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z"/></svg>
+            </button>
+            <button type="button" class="combo-toggle" id="f-secteur-toggle" tabindex="-1" aria-label="Afficher la liste des domaines" aria-controls="f-secteur-list">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 10l5 5 5-5H7z"/></svg>
+            </button>
+            <div class="combo-popup" id="f-secteur-popup" hidden>
+              <ul class="combo-list" id="f-secteur-list" role="listbox" aria-labelledby="f-secteur-label"></ul>
+              <p class="combo-empty" id="f-secteur-empty" hidden></p>
+            </div>
+          </div>
+          <p class="hint" id="f-secteur-hint">Tapez quelques lettres pour chercher parmi tous les domaines.</p>
+          <p class="sr-only" id="f-secteur-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="field check-field">
+          <input type="checkbox" id="f-exp" aria-describedby="tip-exp">
+          <label for="f-exp">Uniquement les offres qui demandent une expérience</label>
+          <span class="tip">
+            <button type="button" class="tip-btn" aria-label="En savoir plus sur le filtre expérience" aria-expanded="false" aria-describedby="tip-exp">?</button>
+            <span class="tip-bubble" id="tip-exp" role="tooltip">Le Forem ne publie pas le nombre d'années d'expérience demandé. Ce filtre garde uniquement les offres qui indiquent un métier pour lequel une expérience est requise (environ 3&nbsp;% des offres).</span>
+          </span>
+        </div>
+
+        <div class="field">
+          <label for="f-contrat">Type de contrat</label>
+          <select id="f-contrat"><option value="">Tous</option></select>
+        </div>
+
+        <div class="field">
+          <label for="f-regime">Régime de travail</label>
+          <select id="f-regime"><option value="">Tous</option></select>
+        </div>
+
+        <div class="field">
+          <label for="f-etudes">Niveau d'études</label>
+          <select id="f-etudes"><option value="">Tous</option></select>
+        </div>
+
+        <div class="field">
+          <label for="f-langue">Langue</label>
+          <select id="f-langue"><option value="">Toutes</option></select>
+        </div>
+
+        <div class="field">
+          <label for="f-depuis">Date de publication</label>
+          <select id="f-depuis">
+            <option value="0">Peu importe</option>
+            <option value="7">7 derniers jours</option>
+            <option value="14">14 derniers jours</option>
+            <option value="30">30 derniers jours</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn btn-primary filters-done" id="filters-done">Voir les offres</button>
+      </aside>
+
+      <section class="results" id="resultats" aria-labelledby="results-title">
+        <div class="results-bar">
+          <h2 class="results-count" id="results-title" tabindex="-1">Chargement des offres…</h2>
+          <div class="results-tools">
+            <button type="button" class="btn btn-outline btn-small alert-toggle" id="alert-toggle" aria-expanded="false" aria-controls="alert-panel">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2zm-2 1H7v-6a5 5 0 0 1 10 0v6z"/></svg>
+              <span id="alert-toggle-text">Créer une alerte</span>
+              <span class="count-pill" id="alert-count" hidden></span>
+            </button>
+            <div class="sort">
+              <label for="f-tri">Trier par</label>
+              <select id="f-tri">
+                <option value="recent">Plus récentes d'abord</option>
+                <option value="fin">Fin de diffusion la plus proche</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <section class="alert-panel" id="alert-panel" aria-labelledby="alert-title" hidden>
+          <div class="alert-head">
+            <h3 id="alert-title" tabindex="-1">Alerte nouvelles offres</h3>
+            <button type="button" class="link-button" id="alert-close">Fermer</button>
+          </div>
+          <p class="hint">Filon vérifie toutes les 5 minutes tant que cette page reste ouverte, même dans un onglet en arrière-plan. Le mot-clé est cherché dans tout le texte de l'offre : intitulé, employeur, métier, commune, province…</p>
+
+          <form class="alert-form" id="alert-form" novalidate>
+            <label for="alert-keyword">Mot-clé à surveiller</label>
+            <div class="alert-row">
+              <input id="alert-keyword" type="text" autocomplete="off" spellcheck="false" maxlength="60" placeholder="ex. namur" aria-describedby="alert-form-error">
+              <button type="submit" class="btn btn-primary">Activer l'alerte</button>
+            </div>
+            <p class="field-error" id="alert-form-error" hidden></p>
+          </form>
+
+          <div class="alert-active" id="alert-active" hidden>
+            <p class="alert-summary" id="alert-summary"></p>
+            <div class="alert-actions">
+              <button type="button" class="btn btn-outline btn-small" id="alert-check">Vérifier maintenant</button>
+              <button type="button" class="link-button" id="alert-stop">Désactiver l'alerte</button>
+            </div>
+          </div>
+
+          <p class="hint alert-notif" id="alert-notif" hidden></p>
+          <button type="button" class="link-button" id="alert-notif-btn" hidden>Autoriser les notifications</button>
+
+          <div class="alert-found" id="alert-found" hidden>
+            <h4>Nouvelles offres détectées</h4>
+            <ul class="alert-list" id="alert-list"></ul>
+            <button type="button" class="link-button" id="alert-clear">Effacer la liste</button>
+          </div>
+
+          <p class="sr-only" id="alert-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <div class="active-filters" id="active-filters" hidden>
+          <h3 class="sr-only">Filtres actifs</h3>
+          <ul class="chips" id="chips"></ul>
+          <button type="button" class="link-button" data-action="reset">Réinitialiser</button>
+        </div>
+
+        <div class="new-banner" id="new-banner" hidden>
+          <button type="button" class="btn btn-gold" id="new-banner-btn">Nouvelles offres · Afficher</button>
+        </div>
+
+        <p class="sr-only" id="results-status" role="status" aria-live="polite"></p>
+
+        <ul class="cards" id="cards" aria-busy="true" aria-labelledby="results-title"></ul>
+
+        <div class="state-panel" id="state-panel" hidden></div>
+
+        <div class="more">
+          <p class="more-info" id="more-info"></p>
+          <button type="button" class="btn btn-primary" id="more-btn" hidden>Charger plus d'offres</button>
+        </div>
+
+        <aside class="elsewhere" aria-labelledby="elsewhere-title">
+          <h3 class="elsewhere-title" id="elsewhere-title">Chercher ailleurs</h3>
+          <p class="elsewhere-text" id="indeed-summary">Ouvre la recherche d'offres d'Indeed Belgique.</p>
+          <a class="btn btn-outline" id="indeed-link" href="https://emplois.be.indeed.com/jobs" target="_blank" rel="noopener noreferrer">
+            Chercher aussi sur Indeed
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42L17.59 5H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>
+            <span class="sr-only">(site externe, nouvel onglet)</span>
+          </a>
+          <p class="hint">Indeed est un site indépendant, sans lien avec Filon ni avec le Forem. Filon n'affiche pas ses offres : ce lien ouvre simplement sa propre recherche.</p>
+        </aside>
+      </section>
+    </div>
+
+    <noscript>
+      <p class="wrap noscript">Filon a besoin de JavaScript pour interroger les offres d'emploi. Vous pouvez aussi chercher directement sur <a href="https://www.leforem.be/">leforem.be</a>.</p>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Données : <a href="https://www.leforem.be/open-data.html">Le Forem – Offres d'emploi Forem</a>, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="license">CC BY-SA 4.0</a></p>
+      <p>Application non officielle, sans lien avec le Forem. Les candidatures se font sur le site du Forem.</p>
+      <p class="footer-small">Filon ne collecte aucune donnée personnelle : les recherches partent directement de votre navigateur vers l'API ouverte d'Opendatasoft. Code sous licence MIT.</p>
+    </div>
+  </footer>
+</body>
+</html>
